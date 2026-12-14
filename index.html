@@ -63,7 +63,7 @@ function today(){let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()
 function dateObj(s){return new Date(s+'T12:00:00')}
 function fmt(s){return dateObj(s).toLocaleDateString('uz-UZ',{day:'numeric',month:'long',year:'numeric'})}
 function record(d=today()){if(!state.days[d])state.days[d]={};return state.days[d]}
-function doneCount(d=today()){let r=record(d);return state.tasks.filter(t=>r[t.id]).length}
+function doneCount(d=today()){let r=state.days[d]||{};return state.tasks.filter(t=>r[t.id]).length}
 function pct(d=today()){return state.tasks.length?Math.round(doneCount(d)/state.tasks.length*100):0}
 function msg(p){if(p===100)return 'Ajoyib! Bugungi rejangni to‘liq bajarding. Shukr qil va ertaga ham davom et.';if(p>=80)return 'Juda yaxshi! Ozgina qoldi. Yakuniy qadamni tashla.';if(p>=50)return 'Yaxshi ketayapsan. Qolgan ishlarni bittadan bajar.';if(p>0)return 'Boshlading — bu muhim. Hali kun tugamadi, davom et.';return 'Bugun rejang bajarilmagan bo‘lsa ham, o‘zingni ayblab qolma. Hozir bitta kichik vazifani tanla va boshlagin.'}
 function showToast(s){let el=document.getElementById('toast');el.textContent=s;el.classList.remove('hidden');setTimeout(()=>el.classList.add('hidden'),2400)}
