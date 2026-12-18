@@ -1,5 +1,5 @@
-const CACHE='maqsadlar-yolida-v2';
-const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg'];
+const CACHE='maqsadlar-yolida-v3';
+const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg','./jismoniy-rivojlanish.js'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)));
   self.skipWaiting();
