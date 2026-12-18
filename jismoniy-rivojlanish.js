@@ -44,7 +44,7 @@ const plans=[
 ['breath','Tinch va tabiiy nafas olish','2 daqiqa','Tinchlanish va tiklanish','Qulay o‘tir. Nafasni majburlamasdan tabiiy ritmda ol.','Nafasni ushlab turish shart emas.']
 ]}
 ];
-const days=['Dushanba','Seshanba','Chorshanba','Payshanba','Juma','Shanba','Yakshanba'];
+const days=['1-kun','2-kun','3-kun','4-kun','5-kun','6-kun','7-kun'];
 let data=read();
 function dateKey(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function read(){try{return JSON.parse(localStorage.getItem(STORE))||{start:dateKey(),done:{},reminder:'20:30'}}catch(e){return{start:dateKey(),done:{},reminder:'20:30'}}}
@@ -79,7 +79,7 @@ function setup(){
 }
 function render(){const root=document.getElementById('fitContent');if(!root)return;const i=index(),p=plans[i],done=data.done[dateKey()]||{},n=p.items.filter((x,j)=>done[j]).length,pc=Math.round(n/p.items.length*100);
  root.innerHTML='<div class="fit-hero"><div class="fit-row"><span class="fit-tag">'+days[i]+'</span><span class="fit-small">7 kunlik aylanuvchi reja</span></div><h2 style="margin:9px 0 4px">'+p.name+'</h2><div class="fit-meta">'+p.focus+'</div><div style="font-size:24px;font-weight:800;color:var(--green);margin-top:8px">20:30</div><div class="fit-meta">Taxminan '+p.minutes+' daqiqa · '+n+'/'+p.items.length+' mashq bajarildi</div><div class="fit-progress"><i style="width:'+pc+'%"></i></div><div class="fit-meta">'+pc+'% bajarildi</div></div>'+
- '<div class="fit-day">'+days.map((d,j)=>'<button class="'+(j===i?'sel':'')+'" onclick="window.fitShowDay('+j+')">'+['Du','Se','Ch','Pa','Ju','Sh','Ya'][j]+'</button>').join('')+'</div>'+
+ '<div class="fit-day">'+days.map((d,j)=>'<button class="'+(j===i?'sel':'')+'" onclick="window.fitShowDay('+j+')">'+String(j+1)+'</button>').join('')+'</div>'+
  '<div class="fit-card"><b>Mashg‘ulotdan oldin</b><p class="fit-small">4–5 daqiqa yengil qizish qil. Mashqlar orasida 45–90 soniya dam ol. Harakatni to‘g‘ri bajarish takrorlar sonidan muhim.</p></div>'+
  p.items.map((x,j)=>'<article class="fit-card"><div class="fit-ex"><div class="fit-art">'+art(x[0])+'</div><div><h3>'+esc(x[1])+'</h3><div class="fit-meta">'+esc(x[2])+'</div><div class="fit-meta">Rivojlantiradi: '+esc(x[3])+'</div></div></div><div class="fit-detail"><b>Qanday bajariladi:</b> '+esc(x[4])+'</div><div class="fit-detail"><b>Eslatma:</b> '+esc(x[5])+'</div><label class="fit-check"><input type="checkbox" '+(done[j]?'checked':'')+' onchange="window.fitToggle('+j+',this.checked)"><span>'+(done[j]?'Bajarildi':'Mashq bajarildi')+'</span></label></article>').join('')+
  '<div class="fit-card"><b>20:30 eslatmasi</b><p class="fit-small">Tanlangan vaqt: '+esc(data.reminder||'20:30')+'</p><div class="fit-row"><input id="fitTime" type="time" class="field" style="margin:0;max-width:145px" value="'+esc(data.reminder||'20:30')+'"><button class="fit-btn" onclick="window.fitReminder()">Eslatmani yoqish</button></div><p id="fitStatus" class="fit-small">Bildirishnoma ilova ochiq turganida tekshiriladi. Ilova yopiq bo‘lsa, aniq vaqtga kafolat yo‘q.</p></div>'+
